@@ -65,7 +65,7 @@ with st.form("form_adicionar_produto", clear_on_submit=True):
       st.error("Por favor, informe o nome do produto.")
     else:
         validadeFinal = (
-           vvalidade_data.strptime("%d/%m/%Y")
+           vvalidade_data.strftime("%d/%m/%Y")
            if vvalidade_data is not None
            else None
         )
