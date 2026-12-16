@@ -61,18 +61,16 @@ with st.form("form_adicionar_produto", clear_on_submit=True):
 
   if enviado:
     nomeLimpo = nome.strip()
-    validadeLimpa = vvalidade_data
     if not nomeLimpo:
       st.error("Por favor, informe o nome do produto.")
     else:
-        validadeFinal = None
-        if validadeLimpa:
-            try:
-                datetime.strptime(validadeLimpa, "%d/%m/%Y")
-                validadeFinal = validadeLimpa
-            except ValueError:
-                st.error("Formato de data inválido. Por favor, use o formato DD/MM/YYYY.")
-                validadeFinal = None
+        validadeFinal = (
+           vvalidade_data.strptime("%d/%m/%Y")
+           if vvalidade_data is not None
+           else None
+        )
+        
+           
 
         st.write("Debug validade:", repr(validadeFinal))
         criado = repo.adicionarProduto(
