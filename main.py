@@ -51,16 +51,17 @@ with st.form("form_adicionar_produto", clear_on_submit=True):
         "Preço (R$)", min_value=0.0, step=0.10, value=0.0, format="%.2f"
     )
   with col4:
-    validadeTexto = st.text_input(
+    vvalidade_data = st.date_input(
         "Validade (opcional)",
-        placeholder="Ex.: 25/12/2026",
+        value=None,
+        format="DD/MM/YYYY",
     )
 
     enviado = st.form_submit_button("Adicionar Produto", use_container_width=True)
 
   if enviado:
     nomeLimpo = nome.strip()
-    validadeLimpa = validadeTexto.strip()
+    validadeLimpa = vvalidade_data
     if not nomeLimpo:
       st.error("Por favor, informe o nome do produto.")
     else:
